@@ -77,6 +77,27 @@ main{
     text-decoration: underline;
 }
 
+.pdf-menu{
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    align-items: center;
+}
+
+.kebab-menu{
+    border: none;
+    background: none;
+    transition: ease 0.2s;
+}
+
+.kebab-menu:hover{
+    transform: scale(1.2);
+}
+
+.kebab-menu img{
+    max-height: 25px;
+}
+
 .pdf-buttons button, .upload-file-form input[type="file"]::file-selector-button, .upload-file-form button{
     background-color: var(--off-white);
     padding: 5px;
