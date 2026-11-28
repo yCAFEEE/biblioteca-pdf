@@ -9,7 +9,7 @@ export default function Home(){
     const [busca, setBusca] = useState("");
     const [loading, setLoading] = useState(false);
     const [pontos, setPontos] = useState("");
-    const [kebabMenu, setKebabMenu] = useState(false);
+    const [kebabMenu, setKebabMenu] = useState(null);
 
     const buscarPdfs = () => {
         setLoading(true);
@@ -118,13 +118,13 @@ export default function Home(){
                                 {sortedPdfs.map((pdf, idx) => (
                                     <li className="pdf-box" key={idx}>
                                         <div className="pdf-menu">
-                                            {kebabMenu && (
+                                            {kebabMenu === idx && (
                                                 <div className="pdf-buttons">
                                                     <button onClick={() => renameFile(pdf.name)} id="renomear-button">Renomear</button>
                                                     <button onClick={() => handleFileDelete(pdf.name)} id="deletar-button">Deletar</button>
                                                 </div>
                                             )}
-                                            <button className="kebab-menu" onClick={() => setKebabMenu((prev) => !prev)}><img type="image" src={kebabMenu ? "../../cross.svg" : "../../kebab-menu.svg"} /></button>
+                                            <button className="kebab-menu" onClick={() => setKebabMenu((prev) => (prev === idx ? null : idx))}><img type="image" src={kebabMenu === idx ? "../../cross.svg" : "../../kebab-menu.svg"} /></button>
                                         </div>
                                         <img src={pdf.thumbnail ? pdf.thumbnail : "../../pdf-placeholder.png"} alt={`Capa de ${pdf.name}`} onError={(e) => {e.target.src = "../../pdf-placeholder.png"}} />
                                         <div className="pdf-info">
