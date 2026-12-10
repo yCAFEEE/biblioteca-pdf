@@ -100,14 +100,25 @@ main{
 }
 
 .pdf-buttons{
+    min-width: 120px;
     display: flex;
     flex-direction: column;
     position: absolute;
     top: calc(90%);
     left: calc(100%);
+    border: solid 2px var(--light-gray);
+    border-radius: 3px;
 }
 
-.pdf-buttons button, .upload-file-form input[type="file"]::file-selector-button, .upload-file-form button{
+.pdf-buttons button{
+    background-color: var(--off-white);
+    text-align: start;
+    padding: 10px;
+    border: none;
+    transition: 0.2s;
+}
+
+.upload-file-form input[type="file"]::file-selector-button, .upload-file-form button{
     background-color: var(--off-white);
     padding: 5px;
     border-radius: 3px;
@@ -116,11 +127,12 @@ main{
 }
 
 .pdf-buttons #renomear-button:hover{
-    border-color: var(--royal-blue);
+    background-color: var(--light-gray);
 }
 
 .pdf-buttons #deletar-button:hover{
-    border-color: var(--coral-red);
+    background-color: var(--coral-red);
+    color: var(--white);
 }
 
 .upload-file-form form{
