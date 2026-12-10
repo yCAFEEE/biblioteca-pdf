@@ -79,6 +79,7 @@ main{
 
 .pdf-menu{
     display: flex;
+    position: relative;
     flex-direction: row;
     justify-content: end;
     align-items: center;
@@ -98,12 +99,19 @@ main{
     max-height: 25px;
 }
 
+.pdf-buttons{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(90%);
+    left: calc(100%);
+}
+
 .pdf-buttons button, .upload-file-form input[type="file"]::file-selector-button, .upload-file-form button{
     background-color: var(--off-white);
     padding: 5px;
     border-radius: 3px;
     border: solid 2px var(--light-gray);
-    margin-right: 5px;
     transition: 0.2s;
 }
 
