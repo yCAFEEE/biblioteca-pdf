@@ -1,0 +1,23 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 100 166 L 100 446 Q 100 462 116 462 L 396 462 Q 412 462 412 446 L 412 66 Q 412 50 396 50 L 246 50 Q 230 50 217 60 L 113 140 Q 100 150 100 166 Z " fill="none" stroke="rgb(255, 60, 60)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+    <path d="M 230 55 L 230 130 Q 230 150 210 150 L 104 150" fill="none" stroke="rgb(255, 60, 60)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+    <line x1="260" x2="382" y1="150" y2="150" stroke="rgb(200, 200, 200)" stroke-linecap="round" stroke-width="5"/>
+    <line x1="130" x2="382" y1="200" y2="200" stroke="rgb(200, 200, 200)" stroke-linecap="round" stroke-width="5"/>
+    <line x1="130" x2="382" y1="250" y2="250" stroke="rgb(200, 200, 200)" stroke-linecap="round" stroke-width="5"/>
+    <line x1="130" x2="382" y1="300" y2="300" stroke="rgb(200, 200, 200)" stroke-linecap="round" stroke-width="5"/>
+    <line x1="130" x2="382" y1="350" y2="350" stroke="rgb(200, 200, 200)" stroke-linecap="round" stroke-width="5"/>
+    <line x1="130" x2="382" y1="400" y2="400" stroke="rgb(200, 200, 200)" stroke-linecap="round" stroke-width="5"/>
+
+    <style>
+      .pdf-text{
+        font-family: Helvetica;
+        font-size: 60px;
+        font-weight: 800;
+        fill: rgb(200, 200, 200);
+      }
+    </style>
+
+    <text x="321" y="130" text-anchor="middle" class="pdf-text">PDF</text>
+</svg>
