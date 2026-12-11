@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import "./Home.css"
+import Modal from "../../components/Modal";
+import "./Home.css";
 
 const API = "http://localhost:8080/";
 
@@ -10,6 +11,7 @@ export default function Home(){
     const [loading, setLoading] = useState(false);
     const [pontos, setPontos] = useState("");
     const [kebabMenu, setKebabMenu] = useState(null);
+    const [modalIsOpen, setModalIsOpen] = useState(false);
 
     const buscarPdfs = () => {
         setLoading(true);
@@ -121,7 +123,19 @@ export default function Home(){
                                             {kebabMenu === idx && (
                                                 <div className="pdf-buttons">
                                                     <button onClick={() => renameFile(pdf.name)} id="renomear-button">Renomear</button>
-                                                    <button onClick={() => handleFileDelete(pdf.name)} id="deletar-button">Deletar</button>
+                                                    <button onClick={() => setModalIsOpen(true)} id="deletar-button">Deletar</button>
+                                                    
+                                                    <Modal
+                                                        open={modalIsOpen}
+                                                        onClose={() => setModalIsOpen(false)}
+                                                        title={`Deletar ${pdf.name}`}
+                                                        content={
+                                                            <>
+                                                                <button onClick={() => setModalIsOpen(false)}>Cancelar</button>
+                                                                <button onClick={() => handleFileDelete(pdf.name)} id="deletar-button">Deletar</button>
+                                                            </>
+                                                        }
+                                                    />
                                                 </div>
                                             )}
                                             <button className="kebab-menu" onClick={() => setKebabMenu((prev) => (prev === idx ? null : idx))}><img type="image" src={kebabMenu === idx ? "../../cross.svg" : "../../kebab-menu.svg"} /></button>
