@@ -15,6 +15,7 @@
 
 ## UX
 - [x] Feedback visual de carregamento de arquivos e pastas (mostrar um **"carregando..."** enquanto o backend não dá um retorno)
+- [ ] Fechar menus ao clicar fora deles
 
 ## Refatoração
 - [x] Mover a pasta `pdfDir/` para `server/`
