@@ -153,6 +153,17 @@ main{
     border: solid 2px var(--lime-green);
 }
 
+.modal-rename-form{
+    display: flex;
+    flex-direction: column;
+}
+
+#modal-input-rename{
+    cursor: text;
+    padding: 10px;
+    font-size: 15px;
+}
+
 @media (max-width: 768px){
     .pdfs-container ul{
         grid-template-columns: 1fr 1fr;

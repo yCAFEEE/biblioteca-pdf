@@ -171,8 +171,9 @@ export default function Home(){
                                 <p>Esta ação deletará o arquivo permanentemente e não poderá ser desfeita.</p>
                             </>
                         ) : modalAction?.type === "rename" ? (
-                            <form>
-                                <input type="text" value={novoNome} onChange={(e) => setNovoNome(e.target.value)}/>
+                            <form className="modal-rename-form">
+                                <label htmlFor="modal-input-rename">Novo nome do arquivo</label>
+                                <input id="modal-input-rename" type="text" value={novoNome} onChange={(e) => setNovoNome(e.target.value)}/>
                             </form>
                         ) : null
                     }
