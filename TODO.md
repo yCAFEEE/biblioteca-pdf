@@ -6,7 +6,7 @@
 
 ### Arquivos e pastas
 - [ ] Trocar botões de **"Renomear"** e **"Deletar"** por um botão multifunção **"..."** que, ao ser clicado, exibirá as funções **"Renomear"**, **"Deletar"** e **"Mover para pasta principal"** (caso o arquivo esteja dentro de uma pasta criada) em um menu suspenso ao lado do pdf-box.
-- [ ] **Menu modal** para funções de "Renomear" e "Deletar". Na função de "Renomear", terá uma barra de texto para o usuário informar o novo nome do arquivo ou pasta. Na função de "Deletar", terá dois botões, um para cancelar e outro para confirmar a ação.
+- [x] **Menu modal** para funções de "Renomear" e "Deletar". Na função de "Renomear", terá uma barra de texto para o usuário informar o novo nome do arquivo ou pasta. Na função de "Deletar", terá dois botões, um para cancelar e outro para confirmar a ação.
 - [ ] Visualizador de pdfs.
 
 ### Arquivos e pastas (ideias mais complexas que serão implementadas no futuro)
