@@ -131,7 +131,7 @@ main{
 }
 
 .pdf-buttons #deletar-button:hover{
-    background-color: var(--coral-red);
+    background-color: var(--coral-red) !important;
     color: var(--white);
 }
 

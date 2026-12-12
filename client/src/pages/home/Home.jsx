@@ -128,8 +128,14 @@ export default function Home(){
                                                     <Modal
                                                         open={modalIsOpen}
                                                         onClose={() => setModalIsOpen(false)}
-                                                        title={`Deletar ${pdf.name}`}
+                                                        title={`Deletar ${pdf.name}?`}
                                                         content={
+                                                            <>
+                                                                <p>Deseja deletar o arquivo "{pdf.name}"?</p>
+                                                                <p>Esta ação deletará o arquivo permanentemente e não poderá ser desfeita.</p>
+                                                            </>
+                                                        }
+                                                        buttons={
                                                             <>
                                                                 <button onClick={() => setModalIsOpen(false)}>Cancelar</button>
                                                                 <button onClick={() => handleFileDelete(pdf.name)} id="deletar-button">Deletar</button>

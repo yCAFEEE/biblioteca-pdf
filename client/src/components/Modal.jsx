@@ -1,6 +1,6 @@
 import "./Modal.css";
 
-export default function Modal({ open, onClose, title, content }){
+export default function Modal({ open, onClose, title, content, buttons }){
     if(!open) return null;
 
     return(
@@ -8,11 +8,16 @@ export default function Modal({ open, onClose, title, content }){
             <div className="modal-container">
                 <div className="modal-infos">
                     <h2>{title}</h2>
-                    <button onClick={onClose}><img src="../cross.svg"/></button>
+                    <button className="close-modal-button" onClick={onClose}><img src="../cross.svg"/></button>
                 </div>
+                <hr />
 
                 <div className="modal-content">
                     {content}
+                </div>
+
+                <div className="modal-buttons">
+                    {buttons}
                 </div>
             </div>
         </div>
