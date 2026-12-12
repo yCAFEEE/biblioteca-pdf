@@ -181,7 +181,7 @@ export default function Home(){
                         modalAction?.type === "delete" ? (
                             <>
                                 <button onClick={() => setModalAction(null)}>Cancelar</button>
-                                <button onClick={() => handleFileDelete(pdf.name)} id="deletar-button">Deletar</button>
+                                <button onClick={() => {setModalAction(null), handleFileDelete(modalAction?.pdf.name)}} id="deletar-button">Deletar</button>
                             </>
                         ) : modalAction?.type === "rename" ? (
                             <>
