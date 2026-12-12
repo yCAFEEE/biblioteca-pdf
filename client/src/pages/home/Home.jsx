@@ -11,7 +11,7 @@ export default function Home(){
     const [loading, setLoading] = useState(false);
     const [pontos, setPontos] = useState("");
     const [kebabMenu, setKebabMenu] = useState(null);
-    const [modalIsOpen, setModalIsOpen] = useState(false);
+    const [modalAction, setModalAction] = useState(null);
 
     const buscarPdfs = () => {
         setLoading(true);
@@ -75,6 +75,16 @@ export default function Home(){
         }
     });
 
+    const abrirModalDelete = (pdf) => {
+        setKebabMenu(null);
+        setModalAction({ type: "delete", pdf });
+    }
+
+    const abrirModalRename = (pdf) => {
+        setKebabMenu(null);
+        setModalAction({ type: "rename", pdf });
+    }
+
     useEffect(() => {
         if(!loading) return;
 
@@ -122,26 +132,8 @@ export default function Home(){
                                         <div className="pdf-menu">
                                             {kebabMenu === idx && (
                                                 <div className="pdf-buttons">
-                                                    <button onClick={() => renameFile(pdf.name)} id="renomear-button">Renomear</button>
-                                                    <button onClick={() => setModalIsOpen(true)} id="deletar-button">Deletar</button>
-                                                    
-                                                    <Modal
-                                                        open={modalIsOpen}
-                                                        onClose={() => setModalIsOpen(false)}
-                                                        title={`Deletar ${pdf.name}?`}
-                                                        content={
-                                                            <>
-                                                                <p>Deseja deletar o arquivo "{pdf.name}"?</p>
-                                                                <p>Esta ação deletará o arquivo permanentemente e não poderá ser desfeita.</p>
-                                                            </>
-                                                        }
-                                                        buttons={
-                                                            <>
-                                                                <button onClick={() => setModalIsOpen(false)}>Cancelar</button>
-                                                                <button onClick={() => handleFileDelete(pdf.name)} id="deletar-button">Deletar</button>
-                                                            </>
-                                                        }
-                                                    />
+                                                    <button onClick={() => abrirModalRename(pdf)} id="renomear-button">Renomear</button>
+                                                    <button onClick={() => abrirModalDelete(pdf)} id="deletar-button">Deletar</button>
                                                 </div>
                                             )}
                                             <button className="kebab-menu" onClick={() => setKebabMenu((prev) => (prev === idx ? null : idx))}><img type="image" src={kebabMenu === idx ? "../../cross.svg" : "../../kebab-menu.svg"} /></button>
@@ -165,6 +157,39 @@ export default function Home(){
                         </form>
                     </div>
                 </div>
+
+                <Modal
+                    open={Boolean(modalAction)}
+                    onClose={() => setModalAction(null)}
+                    title={
+                        modalAction?.type === "delete" ? `Deletar ${modalAction?.pdf.name}?` : modalAction?.type === "rename" ? `Renomear ${modalAction?.pdf.name}` : ""
+                    }
+                    content={
+                        modalAction?.type === "delete" ? (
+                            <>
+                                <p>Deseja deletar o arquivo "{modalAction?.pdf.name}"?</p>
+                                <p>Esta ação deletará o arquivo permanentemente e não poderá ser desfeita.</p>
+                            </>
+                        ) : modalAction?.type === "rename" ? (
+                            <form>
+                                <input type="text"/>
+                            </form>
+                        ) : null
+                    }
+                    buttons={
+                        modalAction?.type === "delete" ? (
+                            <>
+                                <button onClick={() => setModalAction(null)}>Cancelar</button>
+                                <button onClick={() => handleFileDelete(pdf.name)} id="deletar-button">Deletar</button>
+                            </>
+                        ) : modalAction?.type === "rename" ? (
+                            <>
+                                <button onClick={() => setModalAction(null)}>Cancelar</button>
+                                <button onClick={() => renameFile(pdf.name)} id="renomear-button">Salvar</button>
+                            </>
+                        ) : null
+                    }
+                />
             </main>
         </>
     );
