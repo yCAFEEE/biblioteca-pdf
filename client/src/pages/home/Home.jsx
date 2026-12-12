@@ -12,6 +12,7 @@ export default function Home(){
     const [pontos, setPontos] = useState("");
     const [kebabMenu, setKebabMenu] = useState(null);
     const [modalAction, setModalAction] = useState(null);
+    const [novoNome, setNovoNome] = useState("");
 
     const buscarPdfs = () => {
         setLoading(true);
@@ -53,15 +54,13 @@ export default function Home(){
     };
 
     const renameFile = (nomeAntigo) => {
-        let novoNome = prompt(`Digite o novo nome para ${nomeAntigo}: `);
-
         fetch(`${API}pdfs/${nomeAntigo}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ newName: novoNome })
         })
         .then(r => r.json())
-        .then(data => buscarPdfs())
+        .then(data => {setModalAction(null), buscarPdfs()})
         .catch(err => console.error("Erro ao renomear arquivo"));
     };
 
@@ -82,6 +81,7 @@ export default function Home(){
 
     const abrirModalRename = (pdf) => {
         setKebabMenu(null);
+        setNovoNome(pdf.name);
         setModalAction({ type: "rename", pdf });
     }
 
@@ -172,7 +172,7 @@ export default function Home(){
                             </>
                         ) : modalAction?.type === "rename" ? (
                             <form>
-                                <input type="text"/>
+                                <input type="text" value={novoNome} onChange={(e) => setNovoNome(e.target.value)}/>
                             </form>
                         ) : null
                     }
@@ -185,7 +185,7 @@ export default function Home(){
                         ) : modalAction?.type === "rename" ? (
                             <>
                                 <button onClick={() => setModalAction(null)}>Cancelar</button>
-                                <button onClick={() => renameFile(pdf.name)} id="renomear-button">Salvar</button>
+                                <button onClick={() => renameFile(modalAction?.pdf.name)} id="renomear-button">Salvar</button>
                             </>
                         ) : null
                     }
