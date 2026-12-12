@@ -16,9 +16,9 @@
 
 .close-modal-button{
     max-width: 6%;
-    padding: 0 !important;
-    background: none !important;
-    transition: ease 0.2s !important;
+    border: none;
+    background: none;
+    transition: ease 0.2s;
 }
 
 .close-modal-button:hover{
