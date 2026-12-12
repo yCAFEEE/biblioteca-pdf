@@ -50,15 +50,15 @@
     gap: 5px;
 }
 
-.modal-buttons button{
-    background-color: var(--off-white) !important;
-    padding: 10px !important;
-    border-radius: 3px !important;
-    border: solid 2px var(--light-gray) !important;
-    transition: 0.2s !important;
-    text-align: center !important;
+.modal-container .modal-buttons button{
+    background-color: var(--off-white);
+    padding: 10px;
+    border-radius: 3px;
+    border: solid 2px var(--light-gray);
+    transition: 0.2s;
+    text-align: center;
 }
 
-.modal-buttons button:hover{
-    background-color: var(--light-gray) !important;
+.modal-container .modal-buttons button:hover{
+    background-color: var(--light-gray);
 }
