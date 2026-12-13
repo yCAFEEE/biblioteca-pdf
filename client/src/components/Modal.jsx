@@ -8,7 +8,7 @@ export default function Modal({ open, onClose, title, content, buttons }){
             <div className="modal-container">
                 <div className="modal-infos">
                     <h2>{title}</h2>
-                    <button className="close-modal-button" onClick={onClose}><img src="../cross.svg"/></button>
+                    <button className="close-modal-button" onClick={onClose}><img className="close-modal-img" src="../cross.svg"/></button>
                 </div>
                 <hr />
 
