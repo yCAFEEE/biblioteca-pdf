@@ -92,7 +92,7 @@ main{
 }
 
 .kebab-menu:hover{
-    transform: scale(1.2);
+    transform: scale(1.1);
 }
 
 .kebab-menu img{
@@ -126,11 +126,11 @@ main{
     transition: 0.2s;
 }
 
-.pdf-buttons #renomear-button:hover{
+#renomear-button:hover{
     background-color: var(--light-gray);
 }
 
-.pdf-buttons #deletar-button:hover{
+#deletar-button:hover{
     background-color: var(--coral-red);
     color: var(--white);
 }
@@ -150,7 +150,7 @@ main{
 }
 
 .upload-file-form button:hover{
-    border: solid 2px var(--lime-green);
+    background-color: var(--light-gray);
 }
 
 .modal-rename-form{
