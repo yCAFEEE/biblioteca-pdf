@@ -93,7 +93,19 @@ export default function Home(){
         }, 200);
 
         return () => clearInterval(intervalo);
-    })
+    });
+
+    useEffect(() => {
+        const handleClickOutside = () => {
+            setKebabMenu(null);
+        };
+
+        document.addEventListener("click", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("click", handleClickOutside);
+        };
+    }, []);
 
     return(
         <>
@@ -129,7 +141,7 @@ export default function Home(){
                             <ul>
                                 {sortedPdfs.map((pdf, idx) => (
                                     <li className="pdf-box" key={idx}>
-                                        <div className="pdf-menu">
+                                        <div className="pdf-menu" onClick={(e) => e.stopPropagation()}>
                                             {kebabMenu === idx && (
                                                 <div className="pdf-buttons">
                                                     <button onClick={() => abrirModalRename(pdf)} id="renomear-button">Renomear</button>
