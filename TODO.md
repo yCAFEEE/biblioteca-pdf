@@ -12,7 +12,6 @@ Lista de ideias que serão implementadas no futuro.
 
 ## Refatoração
 - [ ] Separar componentes de interface do Home.jsx.
-- [ ] Separar chamadas da API em arquivos de serviços.
 
 ## Persistência de dados
 - [ ] Adicionar um banco de dados para armazenar metadados dos arquivos como **nome**, **quantidade de páginas**, **data e hora de upload**, **tamanho**, **localização no disco** e **categorias**.
