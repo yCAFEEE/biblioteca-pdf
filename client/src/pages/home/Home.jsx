@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Modal from "../../components/Modal.jsx";
 import usePdfs from "../../hooks/use-pdfs.js";
+import { filterPdfs } from "../../utils/pdf-utils.js";
 import "./Home.css";
 
 const API = "http://localhost:8080/";
@@ -13,16 +14,6 @@ export default function Home(){
     const [kebabMenu, setKebabMenu] = useState(null);
     const [modalAction, setModalAction] = useState(null);
     const [nomeNovo, setNomeNovo] = useState("");
-
-    const sortedPdfs = pdfs.filter((pdf) => pdf.name.toLowerCase().includes(busca.toLowerCase())).sort((a, b) => {
-        switch(ordenacao){
-            case "az": return a.name.localeCompare(b.name);
-            case "za": return b.name.localeCompare(a.name);
-            case "pag-cres": return Number(a.pages) - Number(b.pages);
-            case "pag-decres": return Number(b.pages) - Number(a.pages);
-            default: return 0;
-        }
-    });
 
     const abrirModalDelete = (pdf) => {
         setKebabMenu(null);
@@ -56,6 +47,8 @@ export default function Home(){
             document.removeEventListener("click", handleClickOutside);
         };
     }, []);
+
+    const sortedPdfs = filterPdfs(pdfs, busca, ordenacao);
 
     return(
         <>
@@ -140,17 +133,14 @@ export default function Home(){
                         ) : null
                     }
                     buttons={
-                        modalAction?.type === "delete" ? (
-                            <>
-                                <button onClick={() => setModalAction(null)}>Cancelar</button>
+                        <>
+                            <button onClick={() => setModalAction(null)}>Cancelar</button>
+                            {modalAction?.type === "delete" ? (
                                 <button onClick={() => {setModalAction(null), deletarPdf(modalAction?.pdf.name)}} id="deletar-button">Deletar</button>
-                            </>
-                        ) : modalAction?.type === "rename" ? (
-                            <>
-                                <button onClick={() => setModalAction(null)}>Cancelar</button>
+                            ) : modalAction?.type === "rename" ? (
                                 <button onClick={() => {setModalAction(null), renomearPdf(modalAction?.pdf.name, nomeNovo)}} id="renomear-button">Salvar</button>
-                            </>
-                        ) : null
+                            ) : null}
+                        </>
                     }
                 />
             </main>
