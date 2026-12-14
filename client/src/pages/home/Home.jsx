@@ -14,16 +14,6 @@ export default function Home(){
     const [kebabMenu, setKebabMenu] = useState(null);
     const [modalAction, setModalAction] = useState(null);
 
-    const abrirModalDelete = (pdf) => {
-        setKebabMenu(null);
-        setModalAction({ type: "delete", pdf });
-    }
-
-    const abrirModalRename = (pdf) => {
-        setKebabMenu(null);
-        setModalAction({ type: "rename", pdf });
-    }
-
     useEffect(() => {
         if(!loading) return;
 
@@ -85,8 +75,8 @@ export default function Home(){
                                         <div className="pdf-menu" onClick={(e) => e.stopPropagation()}>
                                             {kebabMenu === idx && (
                                                 <div className="pdf-buttons">
-                                                    <button onClick={() => abrirModalRename(pdf)} id="renomear-button">Renomear</button>
-                                                    <button onClick={() => abrirModalDelete(pdf)} id="deletar-button">Deletar</button>
+                                                    <button onClick={() => {setKebabMenu(null), setModalAction({ type: "rename", pdf })}} id="renomear-button">Renomear</button>
+                                                    <button onClick={() => {setKebabMenu(null), setModalAction({ type: "delete", pdf })}} id="deletar-button">Deletar</button>
                                                 </div>
                                             )}
                                             <button className="kebab-menu" onClick={() => setKebabMenu((prev) => (prev === idx ? null : idx))}><img type="image" src={kebabMenu === idx ? "../../cross.svg" : "../../kebab-menu.svg"} /></button>
