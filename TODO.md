@@ -1,17 +1,20 @@
-## Funcionalidades/Features
-### Configurações
-- [ ] Botão de configurações
-- [ ] Menu de configurações
-- [ ] Opção de desativar/ativar o carregamento da primeira página para capa do arquivo e salvar essa escolha no navegador
+# TODO
+Lista de ideias que serão implementadas no futuro.
 
-### Arquivos
-- [x] Trocar botões de **"Renomear"** e **"Deletar"** por um botão multifunção **"..."** que, ao ser clicado, exibirá as funções **"Renomear"** e **"Deletar"** em um menu suspenso ao lado do pdf-box.
-- [x] **Menu modal** para funções de "Renomear" e "Deletar". Na função de "Renomear", terá uma barra de texto para o usuário informar o novo nome do arquivo ou pasta. Na função de "Deletar", terá dois botões, um para cancelar e outro para confirmar a ação.
+## Arquivos
+- [ ] Novos dados de um arquivo como **tamanho**, **data e hora de upload** e **categorias**.
 - [ ] Visualizador de pdfs.
+- [ ] Alterar modo de visualização de arquivos em grid ou em lista.
 
-## UX
-- [x] Feedback visual de carregamento de arquivos e pastas (mostrar um **"carregando..."** enquanto o backend não dá um retorno)
-- [x] Fechar menus ao clicar fora deles.
+## Categorias
+- [ ] Cada arquivo pode ter várias categorias criadas pelo próprio usuário.
+- [ ] Filtragem de arquivos por categoria.
 
 ## Refatoração
-- [x] Mover a pasta `pdfDir/` para `server/`
+- [ ] Separar componentes de interface do Home.jsx.
+- [ ] Separar chamadas da API em arquivos de serviços.
+
+## Persistência de dados
+- [ ] Adicionar um banco de dados para armazenar metadados dos arquivos como **nome**, **quantidade de páginas**, **data e hora de upload**, **tamanho**, **localização no disco** e **categorias**.
+- [ ] Configurar PostgreSQL usando Docker.
+- [ ] Adaptar operações de upload, exclusão e renomeação para atualizar os registros no banco de dados.
