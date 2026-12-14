@@ -68,3 +68,14 @@
 .modal-container .modal-buttons button:hover{
     background-color: var(--light-gray);
 }
+
+.modal-rename-form{
+    display: flex;
+    flex-direction: column;
+}
+
+#modal-input-rename{
+    cursor: text;
+    padding: 10px;
+    font-size: 15px;
+}

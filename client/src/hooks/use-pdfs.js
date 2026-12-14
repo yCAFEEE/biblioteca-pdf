@@ -48,7 +48,7 @@ export default function usePdfs(){
             body: JSON.stringify({ newName: nomeNovo })
         })
         .then(r => r.json())
-        .then(data => {buscarPdfs()})
+        .then(data => buscarPdfs())
         .catch(err => console.error("Erro ao renomear arquivo"));
     };
 
