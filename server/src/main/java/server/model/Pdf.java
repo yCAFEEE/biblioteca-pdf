@@ -16,6 +16,8 @@ public class Pdf{
     private int numPages;
     private String uploadDate;
     private String size;
+
+    protected Pdf(){}
     
     public Pdf(String name, String url, String thumbnailUrl, int numPages, String uploadDate, String size){
         this.name = name;
