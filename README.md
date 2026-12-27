@@ -27,11 +27,11 @@ POSTGRES_PASS=(Senha para o banco de dados)
 #### Frontend 
 Para iniciar o frontend, é necessário usar o comando `npm run dev` dentro da pasta `client/`. Após isso, a url `http://localhost:5173/` poderá ser acessada.
 
-#### Backend
-Para iniciar o backend, é necessário usar o comando `mvn spring-boot:run` dentro da pasta `server/`. Após isso, a url `http://localhost:8080/` poderá ser acessada e será possível fazer a comunicação com o frontend.
-
 #### Dados
 É necessário iniciar o banco de dados antes de usar o sistema, isso é feito usando o Docker e o Docker Compose. Para iniciar o banco use o comando `docker compose up -d` dentro da pasta raiz do projeto, após isso o PostgreSQL poderá ser acessado com credenciais configuradas no arquivo `.env`.
+
+#### Backend
+Para iniciar o backend, é necessário usar o comando `mvn spring-boot:run` dentro da pasta `server/`. Após isso, a url `http://localhost:8080/` poderá ser acessada e será possível fazer a comunicação com o frontend.
 
 ## Ferramentas usadas
 - **Frontend:** React (JavaScript) e CSS
