@@ -11,12 +11,16 @@ public class Pdf{
     @GeneratedValue(strategy=GenerationType.SEQUENCE)
     private Long id;
     private String name;
+    private String url;
+    private String thumbnailUrl;
     private int numPages;
     private String uploadDate;
     private String size;
     
-    public Pdf(String name, int numPages, String uploadDate, String size){
+    public Pdf(String name, String url, String thumbnailUrl, int numPages, String uploadDate, String size){
         this.name = name;
+        this.url = url;
+        this.thumbnailUrl = thumbnailUrl;
         this.numPages = numPages;
         this.uploadDate = uploadDate;
         this.size = size;
@@ -28,6 +32,22 @@ public class Pdf{
 
     public void setName(String name){
         this.name = name;
+    }
+
+    public String getUrl(){
+        return url;
+    }
+
+    public void setUrl(String url){
+        this.url = url;
+    }
+
+    public String getThumbnailUrl(){
+        return thumbnailUrl;
+    }
+
+    public void setThumbnailUrl(String thumbnailUrl){
+        this.thumbnailUrl = thumbnailUrl;
     }
 
     public int getNumPages(){
