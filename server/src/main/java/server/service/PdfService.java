@@ -4,8 +4,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -87,11 +85,6 @@ public class PdfService{
             throw new IllegalArgumentException("Nome do arquivo não pode ser vazio");
         }
 
-        String encodedName = URLEncoder.encode(name, StandardCharsets.UTF_8).replace("+", "%20");
-        String url = "pdfs/" + encodedName;
-
-        String thumbnailUrl = "http://localhost:8080/pdfs/" + encodedName + "/cover";
-
         Files.copy(file.getInputStream(), pdfsDirPath.resolve(name), StandardCopyOption.REPLACE_EXISTING);
 
         int pagesCount = 0;
@@ -111,7 +104,19 @@ public class PdfService{
             fileSize = String.valueOf(fileSizeBytes / 1000000) + "MB";
         }
 
-        Pdf pdf = new Pdf(name, url, thumbnailUrl, pagesCount, uploadDate, fileSize);
+        Pdf pdf = new Pdf(name, null, null, pagesCount, uploadDate, fileSize);
+
+        repository.save(pdf);
+
+        Long pdfId = pdf.getId();
+
+        String url = "pdfs/" + pdfId;
+    
+        String thumbnailUrl = "http://localhost:8080/pdfs/" + pdfId + "/cover";
+
+        pdf.setUrl(url);
+        pdf.setThumbnailUrl(thumbnailUrl);
+
         return repository.save(pdf);
     }
 
@@ -141,10 +146,6 @@ public class PdfService{
 
         String originalName = pdf.getName();
         
-        String newEncodedName = URLEncoder.encode(newName, StandardCharsets.UTF_8).replace("+", "%20");
-        String newUrl = "pdfs/" + newEncodedName;
-        String newThumbnailUrl = "http://localhost:8080/pdfs/" + newEncodedName + "/cover";
-        
         Path sourcePath = pdfsDirPath.resolve(originalName).normalize();
         Path targetPath = pdfsDirPath.resolve(newName).normalize();
         if(!sourcePath.startsWith(pdfsDirPath) || !targetPath.startsWith(pdfsDirPath)){
@@ -156,8 +157,6 @@ public class PdfService{
         
         // Aplica as modificações no arquivo no banco de dados
         pdf.setName(newName);
-        pdf.setUrl(newUrl);
-        pdf.setThumbnailUrl(newThumbnailUrl);
         repository.save(pdf);
     }
 }
