@@ -93,7 +93,7 @@ public class PdfService{
         }
 
         LocalDateTime curDateTime = LocalDateTime.now();
-        String uploadDate = curDateTime.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+        String uploadDate = curDateTime.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
 
         long fileSizeBytes = file.getSize();
         String fileSize = new String();
