@@ -32,8 +32,8 @@ export default function usePdfs(){
         .catch(err => console.error("Falha ao enviar arquivo ", err));
     };
     
-    const deletarPdf = (nomeArquivo) => {
-        fetch(`${API}pdfs/${nomeArquivo}`, {
+    const deletarPdf = (id) => {
+        fetch(`${API}pdfs/${id}`, {
             method: "DELETE"
         })
         .then(r => r.json())
@@ -41,8 +41,8 @@ export default function usePdfs(){
         .catch(err => console.error("Erro ao deletar arquivo", err));
     };
 
-    const renomearPdf = (nomeAntigo, nomeNovo) => {
-        fetch(`${API}pdfs/${nomeAntigo}`, {
+    const renomearPdf = (id, nomeNovo) => {
+        fetch(`${API}pdfs/${id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ newName: nomeNovo })

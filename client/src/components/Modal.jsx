@@ -38,9 +38,9 @@ export default function Modal({ open, onClose, modalAction, deletarPdf, renomear
                 <div className="modal-buttons">
                     <button onClick={onClose}>Cancelar</button>
                     { modalAction?.type === "delete" ? (
-                        <button onClick={() => {onClose(), deletarPdf(modalAction?.pdf.name)}} id="deletar-button">Deletar</button>
+                        <button onClick={() => {onClose(), deletarPdf(modalAction?.pdf.id)}} id="deletar-button">Deletar</button>
                     ) : modalAction?.type === "rename" ? (
-                        <button onClick={() => {onClose(), renomearPdf(modalAction?.pdf.name, nomeNovo)}} id="renomear-button">Salvar</button>
+                        <button onClick={() => {onClose(), renomearPdf(modalAction?.pdf.id, nomeNovo)}} id="renomear-button">Salvar</button>
                     ) : null }
                 </div>
             </div>
