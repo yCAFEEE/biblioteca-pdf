@@ -4,12 +4,15 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 
 @Entity
 public class Pdf{
     @Id
-    @GeneratedValue(strategy=GenerationType.SEQUENCE)
+    @GeneratedValue(strategy=GenerationType.SEQUENCE, generator = "pdf_seq")
+    @SequenceGenerator(name = "pdf_seq", sequenceName = "pdf_seq", allocationSize = 1)
     private Long id;
+
     private String name;
     private String url;
     private String thumbnailUrl;
