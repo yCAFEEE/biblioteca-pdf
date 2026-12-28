@@ -81,10 +81,10 @@ export default function Home(){
                                             )}
                                             <button className="kebab-menu" onClick={() => setKebabMenu((prev) => (prev === idx ? null : idx))}><img type="image" src={kebabMenu === idx ? "../../cross.svg" : "../../kebab-menu.svg"} /></button>
                                         </div>
-                                        <img src={pdf.thumbnailUrl ? pdf.thumbnailUrl : "../../pdf-placeholder.svg"} alt={`Capa de ${pdf.name}`} onError={(e) => {e.target.src = "../../pdf-placeholder.svg"}} />
+                                        <img src={pdf.thumbnailUrl ? `${API}${pdf.thumbnailUrl}` : "../../pdf-placeholder.svg"} alt={`Capa de ${pdf.name}`} onError={(e) => {e.target.src = "../../pdf-placeholder.svg"}} />
                                         <div className="pdf-info">
                                             <a href={`${API}${pdf.url}`}>{pdf.name}</a>
-                                            <p>{pdf.pages} págs.</p>
+                                            <p>{pdf.numPages} págs.</p>
                                         </div>
                                     </li>
                                 ))}

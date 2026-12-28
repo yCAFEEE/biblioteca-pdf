@@ -112,7 +112,7 @@ public class PdfService{
 
         String url = "pdfs/" + pdfId;
     
-        String thumbnailUrl = "http://localhost:8080/pdfs/" + pdfId + "/cover";
+        String thumbnailUrl = "pdfs/" + pdfId + "/cover";
 
         pdf.setUrl(url);
         pdf.setThumbnailUrl(thumbnailUrl);
