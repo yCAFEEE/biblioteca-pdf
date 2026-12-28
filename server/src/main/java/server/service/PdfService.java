@@ -6,7 +6,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -85,8 +84,6 @@ public class PdfService{
             throw new IllegalArgumentException("Nome do arquivo não pode ser vazio");
         }
 
-        Files.copy(file.getInputStream(), pdfsDirPath.resolve(name), StandardCopyOption.REPLACE_EXISTING);
-
         int pagesCount = 0;
         try(PDDocument fileDocument = Loader.loadPDF(pdfsDirPath.resolve(name).toFile())){
             pagesCount = fileDocument.getNumberOfPages();
@@ -103,6 +100,8 @@ public class PdfService{
         }else{
             fileSize = String.valueOf(fileSizeBytes / 1000000) + "MB";
         }
+
+        Files.copy(file.getInputStream(), pdfsDirPath.resolve(name));
 
         Pdf pdf = new Pdf(name, null, null, pagesCount, uploadDate, fileSize);
 
