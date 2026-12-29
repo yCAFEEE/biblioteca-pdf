@@ -85,7 +85,7 @@ public class PdfService{
         }
 
         int pagesCount = 0;
-        try(PDDocument fileDocument = Loader.loadPDF(pdfsDirPath.resolve(name).toFile())){
+        try(PDDocument fileDocument = Loader.loadPDF(file.getBytes())){
             pagesCount = fileDocument.getNumberOfPages();
         }
 
