@@ -76,6 +76,7 @@ export default function Home(){
                                             {kebabMenu === idx && (
                                                 <div className="pdf-buttons">
                                                     <button onClick={() => {setKebabMenu(null), setModalAction({ type: "rename", pdf })}} id="renomear-button">Renomear</button>
+                                                    <button onClick={() => {setKebabMenu(null), setModalAction({ type: "properties", pdf })}} id="propriedades-button">Propriedades</button>
                                                     <button onClick={() => {setKebabMenu(null), setModalAction({ type: "delete", pdf })}} id="deletar-button">Deletar</button>
                                                 </div>
                                             )}
@@ -84,7 +85,7 @@ export default function Home(){
                                         <img src={pdf.thumbnailUrl ? `${API}${pdf.thumbnailUrl}` : "../../pdf-placeholder.svg"} alt={`Capa de ${pdf.name}`} onError={(e) => {e.target.src = "../../pdf-placeholder.svg"}} />
                                         <div className="pdf-info">
                                             <a href={`${API}${pdf.url}`}>{pdf.name}</a>
-                                            <p>{pdf.numPages} págs.</p>
+                                            <p className="pages-count">{pdf.numPages} páginas</p>
                                         </div>
                                     </li>
                                 ))}

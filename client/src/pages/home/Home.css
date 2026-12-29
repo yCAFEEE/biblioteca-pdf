@@ -126,13 +126,17 @@ main{
     transition: 0.2s;
 }
 
-#renomear-button:hover{
+.pdf-buttons button:hover{
     background-color: var(--light-gray);
 }
 
 #deletar-button:hover{
     background-color: var(--coral-red);
     color: var(--white);
+}
+
+.pages-count{
+    font-size: 0.9em;
 }
 
 .upload-file-form form{
