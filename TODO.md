@@ -1,8 +1,7 @@
 # TODO
-Lista de ideias que serão implementadas no futuro.
+Lista de ideias que poderão ser implementadas no futuro.
 
 ## Arquivos
-- [ ] Novos dados de um arquivo como **tamanho**, **data e hora de upload** e **categorias**.
 - [ ] Visualizador de pdfs.
 - [ ] Alterar modo de visualização de arquivos em grid ou em lista.
 
@@ -12,8 +11,4 @@ Lista de ideias que serão implementadas no futuro.
 
 ## Refatoração
 - [ ] Separar componentes de interface do Home.jsx.
-
-## Persistência de dados
-- [ ] Adicionar um banco de dados para armazenar metadados dos arquivos como **nome**, **quantidade de páginas**, **data e hora de upload**, **tamanho**, **localização no disco** e **categorias**.
-- [ ] Configurar PostgreSQL usando Docker.
-- [ ] Adaptar operações de upload, exclusão e renomeação para atualizar os registros no banco de dados.
+- [ ] Busca e filtragem de arquivos por meio de consultas no banco de dados.
