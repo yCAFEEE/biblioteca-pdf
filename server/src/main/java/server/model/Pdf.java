@@ -18,11 +18,11 @@ public class Pdf{
     private String thumbnailUrl;
     private int numPages;
     private String uploadDate;
-    private String size;
+    private long size;
 
     protected Pdf(){}
     
-    public Pdf(String name, String url, String thumbnailUrl, int numPages, String uploadDate, String size){
+    public Pdf(String name, String url, String thumbnailUrl, int numPages, String uploadDate, long size){
         this.name = name;
         this.url = url;
         this.thumbnailUrl = thumbnailUrl;
@@ -79,11 +79,11 @@ public class Pdf{
         this.uploadDate = uploadDate;
     }
 
-    public String getSize(){
+    public long getSize(){
         return size;
     }
 
-    public void setSize(String size){
+    public void setSize(long size){
         this.size = size;
     }
 }

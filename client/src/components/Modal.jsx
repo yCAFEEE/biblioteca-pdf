@@ -47,7 +47,7 @@ export default function Modal({ open, onClose, modalAction, deletarPdf, renomear
                                 <p>Nome: <b>{pdf.name}</b></p>
                                 <p>Quantidade de páginas: <b>{pdf.numPages}</b></p>
                                 <p>Data de envio: <b>{pdf.uploadDate}</b></p>
-                                <p>Tamanho: <b>{pdf.size}</b></p>
+                                <p>Tamanho: <b>{pdf.size / 1000000 < 1 ? `${(pdf.size / 1000).toFixed(2)}KB` : `${(pdf.size / 1000000).toFixed(2)}MB`}</b></p>
                                 <p>URL de acesso: <a href={`${API}${pdf.url}`}>{API}{pdf.url}</a></p>
                                 <p>URL da capa: <a href={`${API}${pdf.thumbnailUrl}`}>{API}{pdf.thumbnailUrl}</a></p>
                             </>

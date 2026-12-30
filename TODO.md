@@ -11,4 +11,3 @@ Lista de ideias que poderão ser implementadas no futuro.
 
 ## Refatoração
 - [ ] Separar componentes de interface do Home.jsx.
-- [ ] Busca e filtragem de arquivos por meio de consultas no banco de dados.

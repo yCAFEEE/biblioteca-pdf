@@ -48,9 +48,10 @@ public class PdfController{
     }
 
     @GetMapping("/pdfs")
-    public ResponseEntity<?> listPdfs(){
+    public ResponseEntity<?> listPdfs(@RequestParam(required = false, defaultValue = "az") String sort){
         try{
-            List<Pdf> list = service.listPdfs();
+            List<Pdf> list = service.listPdfs(sort);
+
             return ResponseEntity.ok(list);
         }catch(Exception e){
             e.printStackTrace();

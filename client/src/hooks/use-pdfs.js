@@ -1,18 +1,18 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const API = "http://localhost:8080/";
 
-export default function usePdfs(){
+export default function usePdfs(sort, sortType){
     const [pdfs, setPdfs] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    const buscarPdfs = () => {
+    const buscarPdfs = useCallback(() => {
         setLoading(true);
-        fetch(`${API}pdfs`)
+        fetch(`${API}pdfs?sort=${sort}${sortType}`)
         .then(r => r.json())
         .then(data => {setPdfs(data), setLoading(false)})
         .catch(err => console.error("Falha ao buscar PDFs", err));
-    };
+    }, [sort, sortType]);
     
     const enviarPdf = (event) => {
         event.preventDefault();
@@ -54,7 +54,7 @@ export default function usePdfs(){
 
     useEffect(() => {
         buscarPdfs();
-    }, []);
+    }, [buscarPdfs]);
 
     return{pdfs, loading, buscarPdfs, enviarPdf, deletarPdf, renomearPdf};
 }

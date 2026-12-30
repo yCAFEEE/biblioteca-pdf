@@ -7,8 +7,9 @@ import "./Home.css";
 const API = "http://localhost:8080/";
 
 export default function Home(){
-    const {pdfs, loading, enviarPdf, deletarPdf, renomearPdf} = usePdfs();
-    const [ordenacao, setOrdenacao] = useState("az");
+    const [ordenacao, setOrdenacao] = useState("alfa-");
+    const [tipoOrdenacao, setTipoOrdenacao] = useState("cres");
+    const {pdfs, loading, enviarPdf, deletarPdf, renomearPdf} = usePdfs(ordenacao, tipoOrdenacao);
     const [busca, setBusca] = useState("");
     const [pontos, setPontos] = useState("");
     const [kebabMenu, setKebabMenu] = useState(null);
@@ -36,7 +37,7 @@ export default function Home(){
         };
     }, []);
 
-    const sortedPdfs = filterPdfs(pdfs, busca, ordenacao);
+    const sortedPdfs = filterPdfs(pdfs, busca);
 
     return(
         <>
@@ -57,12 +58,24 @@ export default function Home(){
                         ) : (
                             <div className="pdfs-container">
                                 <div className="filter-container">
-                                    <select value={ordenacao} onChange={(e) => setOrdenacao(e.target.value)}>
-                                        <option value="az">Ordem alfabética A-Z</option>
-                                        <option value="za">Ordem alfabética Z-A</option>
-                                        <option value="pag-cres">Ordem crescente de páginas</option>
-                                        <option value="pag-decres">Ordem decrescente de páginas</option>
-                                    </select>
+                                    <div className="sort-container">
+                                        <select value={ordenacao} onChange={(e) => setOrdenacao(e.target.value)}>
+                                            <option value="alfa-">Ordem alfabética</option>
+                                            <option value="pag-">Ordem por quantidade de páginas</option>
+                                            <option value="data-">Ordem por data de envio</option>
+                                            <option value="size-">Ordem por tamanho do arquivo</option>
+                                        </select>
+                                        <div className="sort-direction">
+                                            <label>
+                                                <input type="radio" name="sort-type" value="cres" checked={tipoOrdenacao === "cres"} onChange={() => setTipoOrdenacao("cres")}/>
+                                                Crescente
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="sort-type" value="decres" checked={tipoOrdenacao === "decres"} onChange={() => setTipoOrdenacao("decres")}/>
+                                                Decrescente
+                                            </label>
+                                        </div>
+                                    </div>
                                     <input type="search" placeholder="Buscar arquivo..." value={busca} onChange={(e) => setBusca(e.target.value)}/>
                                 </div>
 

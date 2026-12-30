@@ -33,8 +33,18 @@ public class PdfService{
         this.repository = repository;
     }
 
-    public List<Pdf> listPdfs(){
-        return repository.findAll();
+    public List<Pdf> listPdfs(String sort){
+        switch(sort){
+            case "alfa-cres": return repository.findAllByOrderByName();
+            case "alfa-decres": return repository.findAllByOrderByNameDesc();
+            case "pag-cres": return repository.findAllByOrderByPages();
+            case "pag-decres": return repository.findAllByOrderByPagesDesc();
+            case "data-cres": return repository.findAllByOrderByUploadDate();
+            case "data-decres": return repository.findAllByOrderByUploadDateDesc();
+            case "size-cres": return repository.findAllByOrderBySize();
+            case "size-decres": return repository.findAllByOrderBySizeDesc();
+            default: return repository.findAll();
+        }  
     }
 
     public byte[] getPdfCover(Long id) throws IOException{
@@ -90,16 +100,9 @@ public class PdfService{
         }
 
         LocalDateTime curDateTime = LocalDateTime.now();
-        String uploadDate = curDateTime.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+        String uploadDate = curDateTime.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
 
-        long fileSizeBytes = file.getSize();
-        String fileSize = new String();
-
-        if(fileSizeBytes / 1000000 < 1){
-            fileSize = String.valueOf(fileSizeBytes / 1000) + "KB";
-        }else{
-            fileSize = String.valueOf(fileSizeBytes / 1000000) + "MB";
-        }
+        long fileSize = file.getSize();
 
         Files.copy(file.getInputStream(), pdfsDirPath.resolve(name));
 
@@ -137,6 +140,10 @@ public class PdfService{
     }
 
     public void renamePdf(Long id, String newName) throws IOException{
+        if(newName.equals(".pdf") || newName == null || newName.isBlank()){
+            throw new IllegalArgumentException("Nome do arquivo não pode ser vazio");
+        }
+
         Pdf pdf = repository.findById(id).orElseThrow(() -> new FileNotFoundException("Arquivo não encontrado"));
 
         if(!newName.toLowerCase().endsWith(".pdf")){
