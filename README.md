@@ -35,6 +35,6 @@ Para iniciar o backend, é necessário usar o comando `mvn spring-boot:run` dent
 
 ## Ferramentas usadas
 - **Frontend:** React (JavaScript) e CSS
-- **Backend:** Spring Boot (Java)
+- **Backend:** Spring Boot e Spring Data JPA (Java)
 - **Banco de dados:** PostgreSQL
 - **Infraestrutura:** Docker e Docker Compose
